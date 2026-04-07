@@ -1,4 +1,9 @@
-export const developers = [
+import { Developer } from "@/types/developers";
+declare global {
+  var globalDevelopers: Developer[] | undefined;
+}
+
+export const initialDevelopers: Developer[] = [
   {
     id: 1,
     username: "john",
@@ -27,3 +32,7 @@ export const developers = [
     isNew: true,
   },
 ];
+export const developers = global.globalDevelopers || initialDevelopers;
+if (!global.globalDevelopers) {
+  global.globalDevelopers = developers;
+}

@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Introduction to Next.js 16",
-  description: "saddsadasdasdsadsada",
+  title: "Developer Community",
+  description:
+    "A vibrant community for developers to connect, share knowledge, and collaborate on projects.",
 };
 
 export default function RootLayout({

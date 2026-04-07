@@ -3,7 +3,6 @@ import React, { Suspense } from "react";
 import PostTitle from "@/components/PostTitle";
 
 const page = () => {
-  throw new Error("Failed to load the page. Please try again later.");
   return (
     <section className="space-y-8">
       <div className="space-y-3">
