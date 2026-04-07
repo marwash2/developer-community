@@ -1,40 +1,25 @@
+import { headers } from "next/headers";
 import Link from "next/link";
+import React from "react";
 
-export default function Navbar() {
+const Navbar = () => {
   return (
-    <header className="border-b border-cyan-200 bg-white/80 backdrop-blur">
+    <header className="border-b">
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="font-bold text-xl text-cyan-700">
-          Developer Community
+        <Link href="/" className="text-xl font-bold">
+          DevCommunity
         </Link>
 
         <div className="flex gap-4 text-sm">
-          <Link href="/" className="hover:text-cyan-700 transition-colors">
-            Home
-          </Link>
-          <Link href="/about" className="hover:text-cyan-700 transition-colors">
-            About
-          </Link>
-          <Link
-            href="/communities"
-            className="hover:text-cyan-700 transition-colors"
-          >
-            Communities
-          </Link>
-          <Link
-            href="/topics"
-            className="hover:text-cyan-700 transition-colors"
-          >
-            topics
-          </Link>
-          <Link
-            href="/developers"
-            className="hover:text-cyan-700 transition-colors"
-          >
-            Developers
-          </Link>
+          <Link href="/">Home</Link>
+          <Link href="/about">About</Link>
+          <Link href="/communities">Communities</Link>
+          <Link href="/topics">Topics</Link>
+          <Link href="/developers">Developers</Link>
         </div>
       </nav>
     </header>
   );
-}
+};
+
+export default Navbar;

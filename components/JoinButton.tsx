@@ -1,16 +1,17 @@
 "use client";
+import React, { useState } from "react";
 
-import { useState } from "react";
-
-export default function JoinButton() {
+const JoinButton = () => {
   const [joined, setJoined] = useState(false);
 
   return (
     <button
       onClick={() => setJoined(!joined)}
-      className="mt-6 px-5 py-2 bg-blue-600 text-white rounded-lg"
+      className="rounded-lg bg-black text-white px-4 py-2"
     >
-      {joined ? "Joined " : "Join Community"}
+      {joined ? "Joined" : "Join Community"}
     </button>
   );
-}
+};
+
+export default JoinButton;

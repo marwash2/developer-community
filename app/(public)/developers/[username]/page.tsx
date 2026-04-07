@@ -1,48 +1,57 @@
 import { developers } from "@/data/developers";
-import { notFound } from "next/navigation";
-import Link from "next/link";
 import { posts } from "@/data/posts";
+import Link from "next/link";
+import React from "react";
 
 type PageProps = {
   params: Promise<{
     username: string;
   }>;
 };
+const page = async (props: PageProps) => {
+  const { username } = await props.params;
 
-export default async function DeveloperProfile({ params }: PageProps) {
-  const { username } = await params;
-  const dev = developers.find((d) => d.username === username);
-
-  if (!dev) {
-    notFound();
+  const developer = developers.find((dev) => dev.username === username);
+  const developerPosts = posts.filter((post) => post.username === username);
+  if (!developer) {
+    return (
+      <section className="space-y-6">
+        <h1 className="text-3xl font-bold">Developer Not Found</h1>
+        <p className="text-gray-600">
+          The developer you are looking for does not exist.{" "}
+        </p>
+      </section>
+    );
   }
-  const userPosts = posts.filter((p) => p.username === username);
-
   return (
-    <div>
-      <h1 className=" border-b text-2xl font-bold p-4">{dev.username}</h1>
+    <section className="space-y-6">
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold">{developer.name}</h1>
+        <p className="text-gray-600">{developer.bio}</p>
+        <p className="text-sm">Title: {developer.title}</p>
+        <p className="text-sm">Username: {developer.username}</p>
+      </div>
 
-      <p className="text-black-600 p-3">{dev.role}</p>
-      <p className="mt-2 text-gray-600 font-bold text-small">{dev.bio}</p>
-
-      <h2 className="mt-6 font-semibold border-t p-3">Posts</h2>
-      {userPosts.length > 0 ? (
-        <div className="mt-2 space-y-2">
-          {userPosts.map((post) => (
-            <div key={post.id} className="tech-card rounded-x1 p-4">
-              <h3 className="font-semibold">{post.title}</h3>
-              <Link
-                href={`/developers/${username}/posts/${post.id}`}
-                className="block underline"
-              >
-                view post details
-              </Link>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <p>No posts for this developers</p>
-      )}
-    </div>
+      <div className="space-y-3">
+        <h2 className="text-2xl font-semibold">Posts</h2>
+        {developerPosts.length > 0 ? (
+          <ul className="space-y-2">
+            {developerPosts.map((post) => (
+              <li key={post.id} className="border-b pb-2">
+                <h3 className="text-lg font-medium">{post.title}</h3>
+                <p className="text-gray-600">{post.content}</p>
+                <Link href={`/developers/${username}/posts/${post.id}`}>
+                  View post details
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-gray-600">No posts available.</p>
+        )}
+      </div>
+    </section>
   );
-}
+};
+
+export default page;

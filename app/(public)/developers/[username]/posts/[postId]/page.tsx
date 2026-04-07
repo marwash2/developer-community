@@ -1,34 +1,38 @@
-import { notFound } from "next/navigation";
 import { developers } from "@/data/developers";
 import { posts } from "@/data/posts";
+import React from "react";
 
-type PageProps = {
+type Props = {
   params: Promise<{
     username: string;
     postId: string;
   }>;
 };
-
-export default async function PostDetailsPage({ params }: PageProps) {
-  const { username, postId } = await params;
-
-  const developer = developers.find((item) => item.username === username);
+const page = async (props: Props) => {
+  const { username, postId } = await props.params;
+  const developer = developers.find((dev) => dev.username === username);
   const post = posts.find(
-    (item) => item.username === username && item.id === Number(postId),
+    (p) => p.id === Number(postId) && p.username === username,
   );
-
   if (!developer || !post) {
-    notFound();
+    return (
+      <section className="space-y-6">
+        <h1 className="text-3xl font-bold">Post Not Found</h1>
+        <p className="text-gray-600">
+          The post you are looking for does not exist.{" "}
+        </p>
+      </section>
+    );
   }
-
   return (
     <section className="space-y-4">
-      <p className="text-l tech-muted border-b ">
-        developer: {developer.username}
-      </p>
       <h1 className="text-3xl font-bold">{post.title}</h1>
-      <p className="tech-muted">{post.description}</p>
-      <p className="text-sm">Post ID: {post.id}</p>
+      <p className="text-gray-600">{post.content}</p>
+      <p className="text-sm">
+        Author: {developer.name} (@{developer.username})
+      </p>
     </section>
   );
-}
+};
+
+export default page;
